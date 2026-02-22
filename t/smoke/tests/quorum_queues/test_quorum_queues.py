@@ -11,7 +11,7 @@ class test_broker_configuration:
     def test_queue_type(self, celery_setup: CeleryTestSetup):
         broker: RabbitMQManagementBroker = celery_setup.broker
         api = broker.get_management_url() + "/api/queues"
-        response = requests.get(api, auth=HTTPBasicAuth("guest", "guest"))
+        response = requests.get(api, auth=HTTPBasicAuth("guest", "guest"), timeout=30)
         assert response.status_code == 200
         res = response.json()
         assert isinstance(res, list)

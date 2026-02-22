@@ -16,7 +16,7 @@ from t.smoke.tests.quorum_queues.conftest import RabbitMQManagementBroker
 def queues(celery_setup: CeleryTestSetup) -> list:
     broker: RabbitMQManagementBroker = celery_setup.broker
     api = broker.get_management_url() + "/api/queues"
-    response = requests.get(api, auth=HTTPBasicAuth("guest", "guest"))
+    response = requests.get(api, auth=HTTPBasicAuth("guest", "guest"), timeout=30)
     assert response.status_code == 200
 
     queues = response.json()
@@ -29,7 +29,7 @@ def queues(celery_setup: CeleryTestSetup) -> list:
 def exchanges(celery_setup: CeleryTestSetup) -> list:
     broker: RabbitMQManagementBroker = celery_setup.broker
     api = broker.get_management_url() + "/api/exchanges"
-    response = requests.get(api, auth=HTTPBasicAuth("guest", "guest"))
+    response = requests.get(api, auth=HTTPBasicAuth("guest", "guest"), timeout=30)
     assert response.status_code == 200
 
     exchanges = response.json()
